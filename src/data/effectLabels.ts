@@ -78,6 +78,7 @@ export const triggerLabels: Record<string, string> = {
   special_training: '特別指導開始時',
   rest: '休む選択時',
   skill_acquire: 'スキルカード獲得時',
+  logic_acquire: 'ロジックのスキルカード獲得時',
   skill_ssr_acquire: 'SSRスキルカード獲得時',
   skill_enhance: 'スキルカード強化時',
   skill_delete: 'スキルカード削除時',

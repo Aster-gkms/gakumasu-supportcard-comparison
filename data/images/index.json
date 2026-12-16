@@ -84,6 +84,15 @@
         "path": "card-details/r/SP_R_0001.webp"
       }
     },
+    "SP_SR_0086": {
+      "name": "楽しく悩もう",
+      "card": {
+        "path": "card-details/sr/SP_SR_0086.webp"
+      },
+      "produce_item": {
+        "path": "produce-items/sr/SP_SR_0086.png"
+      }
+    },
     "SP_SR_0085": {
       "name": "ヒーロー参上",
       "card": {
@@ -931,6 +940,15 @@
       "skill_card": {
         "name": "全力サポート",
         "path": "skill-cards/sr/SP_SR_0001.png"
+      }
+    },
+    "SP_SSR_0120": {
+      "name": "いらっしゃい、りんちゃん",
+      "card": {
+        "path": "card-details/ssr/SP_SSR_0120.webp"
+      },
+      "produce_item": {
+        "path": "produce-items/ssr/SP_SSR_0120.png"
       }
     },
     "SP_SSR_0119": {

@@ -433,6 +433,8 @@ export function calculateHifScheduleSubtotal(
   const trackConsultationDrinks = effects.some((effect) =>
     ['consultation_drink', 'p_drink_acquire'].includes(effect.trigger),
   )
+  const trackLogicAcquisitions =
+    card.plan === 'logic' && effects.some((effect) => effect.trigger === 'logic_acquire')
   const consultationDrinkRadix = trackConsultationDrinks ? consultationDrinkAcquisitionLimit + 1 : 1
   type History = {
     previous?: History
@@ -710,7 +712,7 @@ export function calculateHifScheduleSubtotal(
         : effect.trigger,
     ),
   )
-  if (ssrContext) {
+  if (ssrContext || trackLogicAcquisitions) {
     relevantFiring.add('active_acquire')
     relevantFiring.add('mental_acquire')
   }
@@ -1024,10 +1026,14 @@ export function calculateHifScheduleSubtotal(
               ) &&
               (!fixedLessonType || action.main === fixedLessonType),
           )
-          .map((action) => ({
-            action,
-            firing: activations(action, day, normalizedConditions?.operationSettings),
-          }))
+          .map((action) => {
+            const firing = activations(action, day, normalizedConditions?.operationSettings)
+            if (trackLogicAcquisitions) {
+              // 通常報酬はロジックを選ぶ。眠気は種別の獲得数に含まれない。
+              firing.logic_acquire = (firing.active_acquire ?? 0) + (firing.mental_acquire ?? 0)
+            }
+            return { action, firing }
+          })
         // 得点への発動機会と将来の制約が同じ候補は、最初の1つだけ残す。
         // 同点時の日程・発動根拠の選択順も維持する。
         const seen = new Set<string>()
