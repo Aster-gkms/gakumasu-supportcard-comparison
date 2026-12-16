@@ -24,6 +24,7 @@
     }
   },
   "trigger": {
+    "logic_skill_acquire": "ロジックのスキルカード獲得時、",
     "null": "",
     "keyword_card_acquire": "{{keyword}}効果のスキルカード獲得時、",
     "keyword_card_enhance": "{{keyword}}効果のスキルカード強化時、",

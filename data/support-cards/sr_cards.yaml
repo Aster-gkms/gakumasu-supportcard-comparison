@@ -1,4 +1,84 @@
 support_cards:
+  - id: SP_SR_0086
+    name: 楽しく悩もう
+
+    produce_item_name: じっくり材料調達
+
+    produce_item_detail:
+      description: SR・メモリ化不可
+
+    rarity: SR
+    type: vo
+    plan: logic
+    tag: produce_item
+
+    effects:
+      produce_item:
+        - name: じっくり材料調達
+          trigger:
+            kind: class_work_end
+          condition:
+            kind: param_gte
+            type: vo
+            threshold: 400
+          max_count: 3
+          count_scope: per_produce
+          actions:
+            - kind: status_add
+              type: vo
+              value: 15
+
+      support_event:
+        - template: プロデュースアイテム
+          trigger: support_event
+          value_type: produce_item_grant
+
+        - template: ボーカル上昇+{value}
+          trigger: equip
+          type: vo
+          values: [ 15, 15, 15, 15, 15 ]
+          value_type: status_add
+          unlock_level: 20
+
+      support_ability:
+        - template: ボーカルパラメータボーナス+{value}%
+          value_type: param_bonus
+          trigger: equip
+          type: vo
+          values: [ 4.4, 4.9, 5.4, 5.9, 6.4 ]
+          unit: "%"
+
+        - template: ボーカルSPレッスン終了時、ボーカル上昇+{value}
+          value_type: status_add
+          trigger: vo_sp_end
+          type: vo
+          values: [ 7, 13, 13, 13, 13 ]
+
+        - template: このサポートカードのスキルカードサポート発生率を{value}%増加
+          value_type: support_rate_bonus
+          trigger: equip
+          values: [ 59.2, 69.4, 79.6, 89.8, 100 ]
+          unit: "%"
+
+        - template: 授業・営業終了時、ボーカル上昇+{value}
+          value_type: status_add
+          trigger: class_end
+          type: vo
+          values: [ 3, 3, 3, 3, 5 ]
+
+        - template: やる気効果のスキルカード獲得時、ボーカル上昇+{value}
+          value_type: status_add
+          trigger: motivation_acquire
+          type: vo
+          values: [ 2, 2, 2, 3, 3 ]
+
+        - template: このサポートカードのイベントによるパラメータ上昇を{value}%増加
+          value_type: event_param_boost
+          trigger: equip
+          type: vo
+          values: [ 50, 50, 75, 75, 100 ]
+          unit: "%"
+
   - id: SP_SR_0085
     name: ヒーロー参上
 

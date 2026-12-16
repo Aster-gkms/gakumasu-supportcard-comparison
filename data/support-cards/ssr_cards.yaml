@@ -1,4 +1,94 @@
 support_cards:
+  - id: SP_SSR_0120
+    name: いらっしゃい、りんちゃん
+
+    produce_item_name: ぴったり手土産
+
+    produce_item_detail:
+      description: SSR・メモリ化不可
+
+    rarity: SSR
+    type: vi
+    plan: logic
+    tag: produce_item
+
+    effects:
+      produce_item:
+        - name: ぴったり手土産
+          trigger:
+            kind: logic_skill_acquire
+          condition:
+            kind: param_gte
+            type: vi
+            threshold: 400
+          max_count: 2
+          count_scope: per_produce
+          actions:
+            - kind: status_add
+              type: vi
+              value: 30
+
+            - kind: point_add
+              value: 10
+
+      support_event:
+        - template: プロデュースアイテム
+          trigger: support_event
+          value_type: produce_item_grant
+
+        - template: ビジュアル上昇+{value}
+          trigger: equip
+          type: vi
+          values: [ 20, 20, 20, 20, 20 ]
+          value_type: status_add
+          unlock_level: 20
+
+        - template: ランダムなスキルカードを強化
+          trigger: support_event
+          value_type: skill_enhance
+          selection: random
+          target: skill_card
+          unlock_level: 40
+
+      support_ability:
+        - template: ビジュアルパラメータボーナス+{value}%
+          value_type: param_bonus
+          trigger: equip
+          type: vi
+          values: [ 6.5, 7, 7.5, 8, 8.5 ]
+          unit: "%"
+
+        - template: ビジュアルSPレッスン終了時、ビジュアル上昇+{value}
+          value_type: status_add
+          trigger: vi_sp_end
+          type: vi
+          values: [ 13, 13, 17, 17, 17 ]
+
+        - template: このサポートカードのスキルカードサポート発生率を{value}%増加
+          value_type: support_rate_bonus
+          trigger: equip
+          values: [ 66.1, 74.6, 83.1, 91.5, 100 ]
+          unit: "%"
+
+        - template: スキルカード強化時、ビジュアル上昇+{value}
+          value_type: status_add
+          trigger: skill_enhance
+          type: vi
+          values: [ 3, 3, 3, 4, 4 ]
+
+        - template: 活動支給・差し入れ選択時、ビジュアル上昇+{value}
+          value_type: status_add
+          trigger: activity_supply
+          type: vi
+          values: [ 12, 12, 12, 12, 17 ]
+
+        - template: このサポートカードのイベントによるパラメータ上昇を{value}%増加
+          value_type: event_param_boost
+          trigger: equip
+          type: vi
+          values: [ 50, 75, 75, 75, 100 ]
+          unit: "%"
+
   - id: SP_SSR_0119
     name: 足を引っ張るなよ
 

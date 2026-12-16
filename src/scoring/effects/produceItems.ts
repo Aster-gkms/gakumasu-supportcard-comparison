@@ -62,7 +62,11 @@ const resourceActionKinds = new Set([
 
 function itemTrigger(
   trigger: ProduceItemPart,
+  card: SupportCard,
 ): { trigger: string; enhancementKeyword?: string } | undefined {
+  if (trigger.kind === 'logic_skill_acquire' && card.plan === 'logic') {
+    return { trigger: 'logic_acquire' }
+  }
   const simple: Record<string, string> = {
     special_training_start: 'special_training',
     exam_start: 'exam_start',
@@ -141,7 +145,7 @@ export function prepareProduceItemScores(card: SupportCard): {
           'skill_card_acquire',
         ].includes(action.kind)
       ) {
-        const mapped = itemTrigger(effect.trigger)
+        const mapped = itemTrigger(effect.trigger, card)
         const copiesPerActivation = action.count ?? 1
         if (
           !mapped ||
@@ -181,7 +185,7 @@ export function prepareProduceItemScores(card: SupportCard): {
         pendingActions.push(reference)
         return
       }
-      const mapped = itemTrigger(effect.trigger)
+      const mapped = itemTrigger(effect.trigger, card)
       if (
         !mapped ||
         effect.restriction !== undefined ||
